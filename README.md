@@ -6,7 +6,9 @@
 
 一个面向北京寺庙寻访的对话式向导：从心愿、参访条件和公开资料出发，帮助你了解、比较，并为出行做好准备。
 
-[项目主页](https://wanchenghhh.github.io/temple-guide-agent/) · [本地运行](#本地运行) · [资料与边界](#资料与边界) · [项目结构](#项目结构)
+[在线演示](https://temple-guide.onrender.com/) · [项目主页](https://wanchenghhh.github.io/temple-guide-agent/) · [本地运行](#本地运行) · [资料与边界](#资料与边界) · [项目结构](#项目结构)
+
+> 在线演示运行在免费实例上：闲置后首次打开需等待约 1 分钟唤醒；重启会清空对话记录，仅作体验用途。
 
 </div>
 
@@ -75,7 +77,7 @@ cp .env.example .env
 uvicorn app.main:app --host 127.0.0.1 --port 8787
 ```
 
-打开 **http://127.0.0.1:8787/**。没有配置模型密钥时可以启动页面，但不能把离线占位回复当成真实模型效果。GitHub Pages 展示与当前产品前端同步的静态界面，运行对话向导需要启动本项目服务。
+打开 **http://127.0.0.1:8787/**。没有配置模型密钥时可以启动页面，但不能把离线占位回复当成真实模型效果。想直接体验完整功能可以用[在线演示](https://temple-guide.onrender.com/)；GitHub Pages 仅展示与产品前端同步的静态界面，没有对话后端。
 
 不要将填写了密钥的 `.env` 提交到仓库。完整配置见 [`.env.example`](.env.example)。
 
