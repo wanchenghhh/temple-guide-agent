@@ -18,34 +18,35 @@ services:
     autoDeploy: false
     envVars:
       # --- LLM (at least one key required for live chat; else mock) ---
+      # 本部署只配 DeepSeek：FAST/STRONG 都走 deepseek-chat，只需填 DEEPSEEK_API_KEY。
+      # 换回 Kimi：把下面四个 LLM_* 值改回 https://api.moonshot.cn/v1 + kimi-k2.6/kimi-k3。
+      - key: DEEPSEEK_API_KEY
+        sync: false
       - key: KIMI_API_KEY
         sync: false
       - key: MOONSHOT_API_KEY
         sync: false
-      - key: DEEPSEEK_API_KEY
-        sync: false
       - key: LLM_FAST_BASE_URL
-        value: https://api.moonshot.cn/v1
+        value: https://api.deepseek.com/v1
       - key: LLM_FAST_MODEL
-        value: kimi-k2.6
+        value: deepseek-chat
       - key: LLM_FAST_API_KEY
         sync: false
       - key: LLM_STRONG_BASE_URL
-        value: https://api.moonshot.cn/v1
+        value: https://api.deepseek.com/v1
       - key: LLM_STRONG_MODEL
-        value: kimi-k3
+        value: deepseek-chat
       - key: LLM_STRONG_API_KEY
         sync: false
       - key: LLM_STRONG_FALLBACK_MODEL
-        value: kimi-k2.6
+        value: deepseek-chat
       - key: MODEL_FAST
-        value: kimi-k2.6
+        value: deepseek-chat
       - key: MODEL_STRONG
-        value: kimi-k3
-      - key: KIMI_K3_EFFORT
-        value: low
+        value: deepseek-chat
       # ===== 寺庙向导：外部服务 =====
       # 高德（路线 + 地理编码）与和风（天气）；缺 key 时行前信息会自动降级为「查不到」
+      # 演示版暂未配 key → TRAVEL_ENABLED=0，拿到 AMAP_KEY/QWEATHER_KEY 后改回 "1"
       - key: AMAP_KEY
         sync: false
       - key: QWEATHER_KEY
@@ -53,7 +54,7 @@ services:
       - key: QWEATHER_HOST
         sync: false
       - key: TRAVEL_ENABLED
-        value: "1"
+        value: "0"
       - key: TRAVEL_DAILY_CAP
         value: "300"
       # 博查：公开分享搜索（评价摘要）；关掉就只给官方资料
