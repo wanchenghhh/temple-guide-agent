@@ -99,7 +99,7 @@ cp .env.example .env         # Windows: copy .env.example .env
 uvicorn app.main:app --host 127.0.0.1 --port 8787
 ```
 
-打开 **http://127.0.0.1:8787/**。没有配置模型密钥时可以启动页面，但不能把离线占位回复当成真实模型效果。想直接体验完整功能可以用[在线演示](https://temple-guide.onrender.com/)；GitHub Pages 仅展示与产品前端同步的静态界面，没有对话后端。
+打开 `http://127.0.0.1:8787/`。没有配置模型密钥时可以启动页面，但不能把离线占位回复当成真实模型效果。想直接体验完整功能可以用[在线演示](https://temple-guide.onrender.com/)；GitHub Pages 仅展示与产品前端同步的静态界面，没有对话后端。
 
 不要将填写了密钥的 `.env` 提交到仓库。完整配置见 [`.env.example`](.env.example)。
 
